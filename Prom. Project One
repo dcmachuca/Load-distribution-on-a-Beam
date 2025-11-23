@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Load Distribution on a Beam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Basic page layout */
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      background: #ffffff;
+    }
+
+    header {
+      border-bottom: 2px solid #ccc;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    th {
+      background: #eee;
+    }
+
+    /* Lists */
+    ol, ul {
+      margin-left: 1.5rem;
+    }
+
+    /* Highlighted text */
+    mark {
+      background: #fff3b0;
+      padding: 0 0.1rem;
+    }
+
+    /* Calculator section */
+    .calculator {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-top: 1rem;
+      background: #fafafa;
+      border-radius: 4px;
+    }
+
+    .calculator label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: bold;
+    }
+
+    .calculator input[type="number"] {
+      width: 100%;
+      padding: 0.4rem;
+      margin-bottom: 0.8rem;
+      box-sizing: border-box;
+    }
+
+    .calculator button {
+      padding: 0.5rem 1rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .calculator button:hover {
+      opacity: 0.9;
+    }
+
+    /* Results */
+    #results {
+      margin-top: 0.8rem;
+      padding: 0.8rem;
+      border-radius: 3px;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ccc;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Programming Project: Load Distribution on a Beam</h1>
+      <p>
+        This web page describes the problem of determining the reaction forces on
+        a simply supported beam with a single point load. It presents the
+        mathematical solution and provides an interactive calculator to explore
+        different load positions.
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Problem Description</h2>
+      <p>
+        Consider a one-dimensional beam of total length <em>L</em> resting on two rigid
+        supports: one at the left end and one at the right end. A weight
+        <em>w</em> is placed at a distance <em>d</em> from the left end of the beam,
+        where <mark>d &lt; L</mark>. The beam is in static equilibrium, so the supports
+        provide upward reaction forces to balance the load.
+      </p>
+      <p>
+        The goal is to compute the reaction force at the left support
+        (<em>R₁</em>) and at the right support (<em>R₂</em>).
+      </p>
+
+      <h3>Key Variables</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Description</th>
+            <th>Typical Units</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>L</em></td>
+            <td>Total length of the beam</td>
+            <td>meters (m)</td>
+          </tr>
+          <tr>
+            <td><em>d</em></td>
+            <td>Distance from the left end to the point load</td>
+            <td>meters (m)</td>
+          </tr>
+          <tr>
+            <td><em>w</em></td>
+            <td>Magnitude of the point load (weight)</td>
+            <td>Newtons (N)</td>
+          </tr>
+          <tr>
+            <td><em>R₁</em></td>
+            <td>Reaction force at the left support</td>
+            <td>Newtons (N)</td>
+          </tr>
+          <tr>
+            <td><em>R₂</em></td>
+            <td>Reaction force at the right support</td>
+            <td>Newtons (N)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Assumptions</h2>
+      <ul>
+        <li>The beam is straight, horizontal, and simply supported at both ends.</li>
+        <li>The weight <em>w</em> acts vertically downward at a single point.</li>
+        <li>The beam is rigid; deflection is neglected.</li>
+        <li>Static equilibrium conditions apply (no acceleration).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Mathematical Solution</h2>
+      <p>
+        For a beam in static equilibrium, the following conditions must hold:
+      </p>
+      <ol>
+        <li>The sum of all vertical forces is zero.</li>
+        <li>The sum of all moments about any point is zero.</li>
+      </ol>
+
+      <h3>Equilibrium Equations</h3>
+      <p>
+        Let the upward reactions at the supports be <em>R₁</em> (left) and
+        <em>R₂</em> (right). The vertical force balance gives:
+      </p>
+      <p>
+        <mark>R₁ + R₂ = w</mark>
+      </p>
+
+      <p>
+        Taking moments about the left support (counterclockwise positive):
+      </p>
+      <p>
+        <mark>R₂ &times; L − w &times; d = 0</mark>
+      </p>
+
+      <p>
+        Solving the moment equation for <em>R₂</em>:
+      </p>
+      <p>
+        <strong>R₂ = (w &times; d) / L</strong>
+      </p>
+
+      <p>
+        Substituting this into the vertical force equation:
+      </p>
+      <p>
+        <strong>R₁ = w − R₂ = w − (w &times; d) / L = w &times; (L − d) / L</strong>
+      </p>
+
+      <h3>Final Formulas</h3>
+      <ul>
+        <li><strong>Reaction at left support:</strong> <mark>R₁ = w &times; (L − d) / L</mark></li>
+        <li><strong>Reaction at right support:</strong> <mark>R₂ = w &times; d / L</mark></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Example Calculation</h2>
+      <p>
+        Suppose the beam has length <em>L</em> = 10 m, and a weight
+        <em>w</em> = 100 N is placed at <em>d</em> = 3 m from the left end.
+      </p>
+      <ol>
+        <li>Compute the right reaction:<br>
+          <em>R₂ = (w × d) / L = (100 N × 3 m) / 10 m = 30 N</em>.
+        </li>
+        <li>Compute the left reaction:<br>
+          <em>R₁ = w − R₂ = 100 N − 30 N = 70 N</em>.
+        </li>
+      </ol>
+      <p>
+        Notice that the left support carries more of the load because the weight
+        is closer to that side. This matches physical intuition<sup>1</sup>.
+      </p>
+    </section>
+
+    <section class="calculator">
+      <h2>5. Interactive Load Calculator</h2>
+      <p>
+        Enter values for the beam length, load position, and load magnitude.
+        The calculator will compute <em>R₁</em> and <em>R₂</em> using the formulas above.
+      </p>
+
+      <label for="length">Beam Length L (m):</label>
+      <input type="number" id="length" min="0" step="0.01" value="10">
+
+      <label for="distance">Load Position d from Left (m):</label>
+      <input type="number" id="distance" min="0" step="0.01" value="3">
+
+      <label for="weight">Load Magnitude w (N):</label>
+      <input type="number" id="weight" min="0" step="0.01" value="100">
+
+      <button onclick="computeReactions()">Compute Reactions</button>
+
+      <div id="results"></div>
+    </section>
+
+    <footer>
+      <p>
+        <sup>1</sup>In general, the support closer to the load carries the larger share
+        of the reaction force.
+      </p>
+      <p>&copy; Load Distribution on a Beam – Programming Project</p>
+    </footer>
+  </div>
+
+  <script>
+    function computeReactions() {
+      var L = parseFloat(document.getElementById('length').value);
+      var d = parseFloat(document.getElementById('distance').value);
+      var w = parseFloat(document.getElementById('weight').value);
+      var resultsDiv = document.getElementById('results');
+
+      if (isNaN(L) || isNaN(d) || isNaN(w) || L <= 0 || d < 0 || d > L) {
+        resultsDiv.textContent = "Please enter valid values with 0 ≤ d ≤ L and L > 0.";
+        return;
+      }
+
+      var R2 = (w * d) / L;
+      var R1 = w - R2;
+
+      resultsDiv.innerHTML =
+        "<strong>Results:</strong><br>" +
+        "R₁ (Left Reaction) = " + R1.toFixed(2) + " N<br>" +
+        "R₂ (Right Reaction) = " + R2.toFixed(2) + " N";
+    }
+  </script>
+</body>
+</html>
